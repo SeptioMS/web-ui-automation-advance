@@ -1,0 +1,24 @@
+{
+  "name": "web-ui-automation-advance",
+  "version": "1.0.0",
+  "description": "Selenium WebDriver based UI automation framework for web applications using Mocha with Mochawesome Report. Uses a custom reporter configuration file (reporter-config.json) for multi-reporter setup.",
+  "main": "test/testSauce.js",
+  "scripts": {
+    "test": "mocha --recursive --timeout 60000 --reporter mocha-multi-reporters --reporter-options configFile=reporter-config.json"
+  },
+  "keywords": [],
+  "author": "SeptioMS",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0",
+    "selenium-webdriver": "^4.34.0"
+  },
+  "devDependencies": {
+    "mocha": "^11.7.1",
+    "mocha-multi-reporters": "^1.5.1",
+    "mocha-simple-html-reporter": "^2.0.0",
+    "mochawesome": "^7.1.3"
+  }
+}

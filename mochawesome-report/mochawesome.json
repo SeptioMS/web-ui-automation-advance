@@ -1,0 +1,180 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-08-07T05:02:13.171Z",
+    "end": "2025-08-07T05:02:26.781Z",
+    "duration": 13610,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "41670169-28c6-4269-8784-684aa3c93674",
+      "title": "",
+      "fullFile": "C:\\Users\\trian\\Downloads\\QA Engineer\\SESI 11\\web-ui-automation-advance\\test\\testSauce.js",
+      "file": "\\test\\testSauce.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "eaf6cc07-d8f0-4ccf-ae9c-47fded6a7a6e",
+          "title": "SauceDemo automation test",
+          "fullFile": "C:\\Users\\trian\\Downloads\\QA Engineer\\SESI 11\\web-ui-automation-advance\\test\\testSauce.js",
+          "file": "\\test\\testSauce.js",
+          "beforeHooks": [
+            {
+              "title": "\"before each\" hook in \"SauceDemo automation test\"",
+              "fullTitle": "SauceDemo automation test \"before each\" hook in \"SauceDemo automation test\"",
+              "timedOut": false,
+              "duration": 3649,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let options = new chrome.Options();\noptions.addArguments('--incognito');\ndriver = await new Builder().forBrowser('chrome').setChromeOptions(options).build();\nawait driver.get('https://www.saucedemo.com/');\nawait driver.findElement(page_login.usernameInput).sendKeys('standard_user');\nawait driver.findElement(page_login.passwordInput).sendKeys('secret_sauce');\nawait driver.findElement(page_login.loginButton).click();\nawait driver.wait(until.urlContains('inventory'), 5000);",
+              "err": {},
+              "uuid": "9f4d5a5f-a22b-4bf8-bb28-4d787850377a",
+              "parentUUID": "eaf6cc07-d8f0-4ccf-ae9c-47fded6a7a6e",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after each\" hook in \"SauceDemo automation test\"",
+              "fullTitle": "SauceDemo automation test \"after each\" hook in \"SauceDemo automation test\"",
+              "timedOut": false,
+              "duration": 284,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "19f73791-1223-471f-b12f-895ec2c765c2",
+              "parentUUID": "eaf6cc07-d8f0-4ccf-ae9c-47fded6a7a6e",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "should login success",
+              "fullTitle": "SauceDemo automation test should login success",
+              "timedOut": false,
+              "duration": 43,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let productTitle = await driver.findElement(By.className('title')).getText();\nassert.strictEqual(productTitle, 'Products');",
+              "err": {},
+              "uuid": "d8ccec09-720d-41b4-a707-274e144e3ff9",
+              "parentUUID": "eaf6cc07-d8f0-4ccf-ae9c-47fded6a7a6e",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should sort products from A to Z",
+              "fullTitle": "SauceDemo automation test should sort products from A to Z",
+              "timedOut": false,
+              "duration": 1303,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Pilih sorting \"Name (A to Z)\"\nlet sortDropdown = await driver.findElement(By.className('product_sort_container'));\nawait sortDropdown.click();\nawait sortDropdown.findElement(By.css('option[value=\"az\"]')).click();\n// Ambil semua nama produk setelah sorting\nawait driver.sleep(1000); // Tunggu sebentar agar sorting selesai\nlet productElements = await driver.findElements(By.className('inventory_item_name'));\nlet productNames = [];\nfor (let el of productElements) {\n    productNames.push(await el.getText());\n}\n// Buat salinan dan sort ascending\nlet sortedNames = [...productNames].sort((a, b) => a.localeCompare(b));\n// Pastikan urutan produk sudah sesuai A-Z\nassert.deepStrictEqual(productNames, sortedNames);",
+              "err": {},
+              "uuid": "a6b70d0f-d6d6-44cf-8f75-9423765941dd",
+              "parentUUID": "eaf6cc07-d8f0-4ccf-ae9c-47fded6a7a6e",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Cek Visual halaman inventory",
+              "fullTitle": "SauceDemo automation test Cek Visual halaman inventory",
+              "timedOut": false,
+              "duration": 581,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const title = await driver.getTitle();\n assert.strictEqual(title, 'Swag Labs');\n // screenshot keadaan inventory page sekarang, current.png\n let screenshot = await driver.takeScreenshot();\n let imgBuffer = Buffer.from(screenshot, \"base64\");\n fs.writeFileSync(\"current.png\", imgBuffer);\n // ambil baseline untuk komparasi\n // jika belum ada baseline, jadikan current.png sebagai baseline\n if (!fs.existsSync(\"baseline.png\")) {\n     fs.copyFileSync(\"current.png\", \"baseline.png\");\n     console.log(\"Baseline image saved.\");\n }\n // Compare baseline.png dan current.png apakah sama\n let img1 = PNG.sync.read(fs.readFileSync(\"baseline.png\"));\n let img2 = PNG.sync.read(fs.readFileSync(\"current.png\"));\n let { width, height } = img1;\n let diff = new PNG({ width, height });\n let numDiffPixels = pixelmatch(img1.data, img2.data, diff.data, width, height, { threshold: 0.1 });\n fs.writeFileSync(\"diff.png\", PNG.sync.write(diff));\n if (numDiffPixels > 0) {\n     console.log(`Visual differences found! Pixels different: ${numDiffPixels}`);\n } else {\n     console.log(\"No visual differences found.\");\n }",
+              "err": {},
+              "uuid": "79fd5d1b-0d77-4fb7-a364-c0187823fd65",
+              "parentUUID": "eaf6cc07-d8f0-4ccf-ae9c-47fded6a7a6e",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d8ccec09-720d-41b4-a707-274e144e3ff9",
+            "a6b70d0f-d6d6-44cf-8f75-9423765941dd",
+            "79fd5d1b-0d77-4fb7-a364-c0187823fd65"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1927,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 20000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "id": "default",
+        "reportDir": "mochawesome-report",
+        "reportFilename": "mochawesome"
+      },
+      "version": "6.2.0"
+    }
+  }
+}
